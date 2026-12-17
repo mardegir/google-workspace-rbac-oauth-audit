@@ -63,10 +63,10 @@ chmod +x scripts/run_security_audit.sh
 ## Verification & Key Findings
 
 ### 1. OU-Scoped Custom Admin Role (`Helpdesk L1`)
-![Helpdesk L1 OU-Scoped Admin Role](docs/01-rbac-helpdesk-role.jpg)
+![Helpdesk L1 OU-Scoped Admin Role](docs/01-rbac-helpdesk-role.jpeg)
 
 ### 2. OAuth App Access Control Policy
-![API Controls Settings](docs/02-api-controls-policy.jpg)
+![API Controls Settings](docs/02-api-controls-policy.jpeg)
 
 ### 3. Automated Audit Output
 In the live lab run, the pipeline surfaced:
@@ -75,7 +75,7 @@ In the live lab run, the pipeline surfaced:
 * **3 high-risk OAuth tokens** held by admin accounts (`Google Cloud SDK`, `GAM Project Creation`, `GAM`).
 * **Stale role hygiene check:** 2 active Super Admins vs. 3 `_SEED_ADMIN_ROLE` assignments (highlighting the need to verify and strip admin roles from suspended accounts).
 
-![GWS Security Audit Summary](docs/03-security-audit-summary.jpg)
+![GWS Security Audit Summary](docs/03-security-audit-summary.jpeg)
 
 ## Repository Structure
 
