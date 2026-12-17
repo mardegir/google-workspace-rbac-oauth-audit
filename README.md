@@ -42,14 +42,14 @@ flowchart LR
   * **User requests:** `Allow users to request access` (creates an approval workflow instead of silent blockage).
 * Operational tooling (GAM7) explicitly vetted and marked `Trusted` prior to enforcing the default-deny policy.
 
-### 3. Automated Security Audit Pipeline (`scripts/`)
-* **`run_security_audit.sh`** — exports users (2SV, admin flags, last login), admin roles, role assignments, and OAuth tokens locally via GAM7 (works on **Cloud Identity Free** without Google Drive storage).
-* **`analyze_audit.py`** — parses the exported CSVs and flags:
-  * Super Admins vs. OU-scoped Delegated Admins.
-  * Active admins and standard users without 2-Step Verification (`2SV`).
-  * Dormant accounts (`>= 90` days since last login).
-  * Discrepancies between active Super Admin flags and assigned `_SEED_ADMIN_ROLE` records.
-  * High-risk OAuth token scopes (e.g., full Gmail, Drive, Admin Directory, or Cloud Platform access).
+### 3. Automated Audit Output
+In the live lab run, the pipeline surfaced:
+* **1 delegated admin** without 2SV enrolled (`[HIGH]` finding on the newly created test account).
+* **3 active users** without 2SV and **2 dormant accounts** (`>= 90d`).
+* **3 high-risk OAuth tokens** held by admin accounts (`Google Cloud SDK`, `GAM Project Creation`, `GAM`).
+* **Stale role hygiene check:** 2 active Super Admins vs. 3 `_SEED_ADMIN_ROLE` assignments (confirmed on a legacy inactive account; documented as a remediation recommendation without altering unrelated tenant accounts).
+
+![GWS Security Audit Summary](docs/03-security-audit-summary.jpeg)
 
 ## Usage
 
