@@ -6,10 +6,11 @@ Security hardening and continuous auditing project for **Google Workspace / Clou
 
 ```mermaid
 flowchart LR
-    subgraph RBAC["1. Least Privilege (RBAC)"]
-        OU["/Employees OU"]
-        ROLE["Helpdesk L1 Role<br/>(Read + Reset Password)"]
-        ROLE -->|Scoped strictly to| OU
+    subgraph AUDIT["3. Automated Audit Pipeline"]
+        GAM["GAM7 Export<br/>(Users, Roles, Tokens)"]
+        PY["Python Analyzer<br/>(analyze_audit.py)"]
+        RPT["Findings Report<br/>(2SV, Dormant, Scopes, RBAC)"]
+        GAM -->|Local CSVs<br/>gitignored| PY --> RPT
     end
 
     subgraph OAUTH["2. App Access Control"]
@@ -20,11 +21,10 @@ flowchart LR
         API --> TRUST
     end
 
-    subgraph AUDIT["3. Automated Audit Pipeline"]
-        GAM["GAM7 Export<br/>(Users, Roles, Tokens)"]
-        PY["Python Analyzer<br/>(analyze_audit.py)"]
-        RPT["Findings Report<br/>(2SV, Dormant, Scopes, RBAC)"]
-        GAM -->|Local CSVs<br/>gitignored| PY --> RPT
+    subgraph RBAC["1. Least Privilege (RBAC)"]
+        OU["/Employees OU"]
+        ROLE["Helpdesk L1 Role<br/>(Read + Reset Password)"]
+        ROLE -->|Scoped strictly to| OU
     end
 ```
 
